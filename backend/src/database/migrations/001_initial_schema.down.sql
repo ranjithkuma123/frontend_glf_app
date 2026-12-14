@@ -1,0 +1,28 @@
+-- Rollback Migration 001: Drop all 26 tables and partitions in reverse dependency order
+
+DROP TABLE IF EXISTS audit_logs CASCADE;
+DROP TABLE IF EXISTS usage_records CASCADE;
+DROP TABLE IF EXISTS opt_outs CASCADE;
+DROP TABLE IF EXISTS webhook_events CASCADE;
+DROP TABLE IF EXISTS chatbot_executions CASCADE;
+DROP TABLE IF EXISTS chatbot_nodes CASCADE;
+DROP TABLE IF EXISTS chatbot_flows CASCADE;
+DROP TABLE IF EXISTS chat_messages CASCADE;
+DROP TABLE IF EXISTS chat_conversations CASCADE;
+DROP TABLE IF EXISTS message_status_events CASCADE;
+DROP TABLE IF EXISTS messages CASCADE;
+DROP TABLE IF EXISTS campaign_recipients CASCADE;
+DROP TABLE IF EXISTS campaigns CASCADE;
+DROP TABLE IF EXISTS media_files CASCADE;
+DROP TABLE IF EXISTS contact_imports CASCADE;
+DROP TABLE IF EXISTS contact_group_members CASCADE;
+DROP TABLE IF EXISTS contact_groups CASCADE;
+DROP TABLE IF EXISTS contacts CASCADE;
+DROP TABLE IF EXISTS whatsapp_templates CASCADE;
+DROP TABLE IF EXISTS whatsapp_numbers CASCADE;
+DROP TABLE IF EXISTS whatsapp_accounts CASCADE;
+DROP TABLE IF EXISTS subscriptions CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS permissions CASCADE;
+DROP TABLE IF EXISTS roles CASCADE;
+DROP TABLE IF EXISTS tenants CASCADE;

@@ -1,0 +1,73 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PulseWA Cloud — Multi-Tenant WhatsApp Bulk Messaging SaaS API",
+    "version": "1.0.0",
+    "description": "Production multi-tenant WhatsApp Cloud API platform engineered for 50,000+ messages/day with PostgreSQL Row Level Security, BullMQ rate-limited campaigns, S3 contact imports, and rule-based chatbot automation."
+  },
+  "servers": [{ "url": "/api" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "System health & dependency status",
+        "responses": { "200": { "description": "Healthy" }, "503": { "description": "Degraded" } }
+      }
+    },
+    "/whatsapp/embedded-signup": {
+      "post": {
+        "summary": "Complete Meta Tech Provider Embedded Signup and encrypt token",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "WABA and number onboarded" } }
+      }
+    },
+    "/whatsapp/accounts/{id}/sync-templates": {
+      "post": {
+        "summary": "Sync approved and pending templates from Meta Graph API",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Templates synced" } }
+      }
+    },
+    "/whatsapp/send/template": {
+      "post": {
+        "summary": "Send an APPROVED WhatsApp template message",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "202": { "description": "Accepted by Meta API (wamid persisted)" } }
+      }
+    },
+    "/whatsapp/send/media": {
+      "post": {
+        "summary": "Send image, PDF document, or video message",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "202": { "description": "Accepted by Meta API" } }
+      }
+    },
+    "/campaigns": {
+      "get": { "summary": "List tenant campaigns", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create and prepare bulk campaign with consent/opt-out filtering", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Campaign prepared" } } }
+    },
+    "/campaigns/{id}/pause": {
+      "post": { "summary": "Pause active or scheduled campaign", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Paused" } } }
+    },
+    "/campaigns/{id}/resume": {
+      "post": { "summary": "Resume paused campaign and reconcile pending jobs", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Resumed" } } }
+    },
+    "/imports/presign": {
+      "post": { "summary": "Generate private S3 presigned upload URL for CSV/XLS/XLSX", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Presigned upload spec" } } }
+    },
+    "/imports/execute": {
+      "post": { "summary": "Scan, validate, normalize E.164, and batch-import contacts", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Import report" } } }
+    },
+    "/webhooks/meta": {
+      "get": { "summary": "Meta Webhook verification challenge", "responses": { "200": { "description": "Challenge echoed" } } },
+      "post": { "summary": "Receive HMAC-SHA256 verified Meta delivery statuses & inbound messages", "responses": { "200": { "description": "Processed idempotently" } } }
+    },
+    "/audit/report": {
+      "get": { "summary": "Execute 20-point security & reliability audit + 50k benchmark", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Audit report" } } }
+    }
+  }
+}

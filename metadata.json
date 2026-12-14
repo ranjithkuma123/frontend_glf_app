@@ -1,0 +1,6 @@
+{
+  "name": "Give Laurels Foundation of India",
+  "description": "Official mobile application for Give Laurels Foundation of India — A Section 8 Company & Non-Profitable Organization - ISO Certified. Committed to Education, Skill Development, Youth Empowerment and Community Welfare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

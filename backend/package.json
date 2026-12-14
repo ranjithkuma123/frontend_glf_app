@@ -1,0 +1,11 @@
+{
+  "name": "@pulsewa/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx ../server.ts",
+    "worker": "tsx src/workers/message.worker.ts",
+    "test": "vitest run"
+  }
+}

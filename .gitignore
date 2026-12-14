@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Android signing credentials & release artifacts (never commit to Git)
+*.jks
+*.keystore
+keystore.properties
+local.properties
+google-services.json
+*.aab
+*.apk
